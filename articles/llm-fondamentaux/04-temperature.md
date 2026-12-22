@@ -97,7 +97,7 @@ client = OpenAI()  # lit OPENAI_API_KEY dans l'environnement
 
 # Cas 1 : extraction factuelle → déterministe
 r1 = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-6.3-astra",
     temperature=0,
     max_tokens=200,
     messages=[{"role": "user", "content": "Extrais la date et le montant du contrat."}],
@@ -105,7 +105,7 @@ r1 = client.chat.completions.create(
 
 # Cas 2 : rédaction → un peu de variété
 r2 = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-6.3-astra",
     temperature=0.8,
     top_p=0.95,
     max_tokens=800,
