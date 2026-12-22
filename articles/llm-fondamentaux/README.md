@@ -2,12 +2,12 @@
 
 > Catégorie : Guide
 
-**Date :** 2026-10-29
+**Date :** 2026-12-22
 **Statut :** Terminé
 
 ## Objectif
 
-Comprendre ce qu'est un grand modèle de langage (LLM), comment il fonctionne et s'entraîne — y compris ce qui se passe à l'intérieur d'un réseau de neurones et lors de l'inférence — pourquoi il hallucine, comment régler sa génération, et savoir choisir entre prompt engineering, fine-tuning, RAG et agents IA — avec un bilan à jour des modèles disponibles en octobre 2026.
+Comprendre ce qu'est un grand modèle de langage (LLM), comment il fonctionne et s'entraîne — y compris ce qui se passe à l'intérieur d'un réseau de neurones et lors de l'inférence — pourquoi il hallucine, comment régler sa génération, et savoir choisir entre prompt engineering, fine-tuning, RAG et agents IA — avec un bilan à jour des modèles disponibles en décembre 2026.
 
 ## Prérequis
 
@@ -45,7 +45,7 @@ Comprendre ce qu'est un grand modèle de langage (LLM), comment il fonctionne et
 
 ## Pièges connus
 
-- **Les chapitres 1 à 7 et 9-10 sont stables** : les concepts évoluent lentement. Le chapitre 8, lui, reflète l'état du marché en octobre 2026 et doit être relu tous les 2-3 mois.
+- **Les chapitres 1 à 7 et 9-10 sont stables** : les concepts évoluent lentement. Le chapitre 8, lui, reflète l'état du marché en décembre 2026 et doit être relu tous les 2-3 mois.
 - **Ne pas confondre « poids ouverts » (open weights) et « open source »** : la plupart des modèles « ouverts » publient leurs poids sous des licences restrictives (voir chapitre 8).
 - **Un LLM ne « sait » rien** : il génère du texte plausible. Toute sortie factuelle mérite vérification (chapitre 3).
 
