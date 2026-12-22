@@ -2,7 +2,7 @@
 
 > Partie de : [LLM — fondamentaux et panorama](README.md)
 
-**Date :** 2026-10-29
+**Date :** 2026-12-22
 
 ## Objectif
 
@@ -101,7 +101,7 @@ Le modèle manipule des **régularités statistiques** apprises sur son corpus d
 Deux grandes familles coexistent en 2026 :
 
 - **Dense** : tous les paramètres sont actifs pour chaque token. Simples, efficaces à petite taille (ex. : Llama, Gemma, Mistral en versions compactes).
-- **Mixture-of-Experts (MoE)** : le réseau contient plusieurs « experts » spécialisés ; un routeur n'active que quelques experts par token (ex. : DeepSeek V4, GLM-5.x, Kimi, Qwen3 en versions MoE). Résultat : un modèle de centaines de milliards de paramètres « totaux » mais seulement quelques dizaines de milliards actifs par token — meilleur rapport qualité/coût de calcul.
+- **Mixture-of-Experts (MoE)** : le réseau contient plusieurs « experts » spécialisés ; un routeur n'active que quelques experts par token (ex. : DeepSeek V4.1, GLM-5.x, Kimi K3, Qwen3.8/Qwen4 en versions MoE). Résultat : un modèle de centaines de milliards de paramètres « totaux » mais seulement quelques dizaines de milliards actifs par token — meilleur rapport qualité/coût de calcul.
 
 ## Inférence : les optimisations qui rendent le service abordable
 

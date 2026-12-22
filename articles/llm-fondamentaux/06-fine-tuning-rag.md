@@ -2,7 +2,7 @@
 
 > Partie de : [LLM — fondamentaux et panorama](README.md)
 
-**Date :** 2026-10-29
+**Date :** 2026-12-22
 
 ## Objectif
 
@@ -102,7 +102,7 @@ def repondre(question: str, k: int = 5) -> str:
     contexte = "\n\n---\n\n".join(resultats["documents"][0])
 
     reponse = client_llm.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-6.3-astra",
         temperature=0,
         messages=[
             {"role": "system", "content": (
@@ -156,7 +156,7 @@ from peft import LoraConfig
 from trl import SFTTrainer
 from datasets import load_dataset
 
-model_id = "Qwen/Qwen3-8B"  # modèle de base open weights
+model_id = "Qwen/Qwen3.8-27B"  # modèle de base open weights
 
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")

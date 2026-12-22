@@ -2,7 +2,7 @@
 
 > Partie de : [LLM — fondamentaux et panorama](README.md)
 
-**Date :** 2026-10-29
+**Date :** 2026-12-22
 
 ## Objectif
 
