@@ -18,6 +18,7 @@ Documentation centralisée de sujets techniques divers : guides d'installation, 
 | [MCP — protocole et clients CLI/TUI (Inspector, mcp-tui)](articles/mcp/README.md) | Guide | Fonctionnement du Model Context Protocol (JSON-RPC 2.0, transports stdio/HTTP, primitives) et test de serveurs MCP en CLI/TUI avec MCP Inspector et mcp-tui |
 | [NGINX — guide d'installation et configuration](articles/nginx/README.md) | Guide d'installation | Installation sur Debian/Ubuntu et Red Hat, reverse proxy, TLS/SSL (Let's Encrypt), load balancing, Docker et Kubernetes |
 | [NGINX — cheat sheet](articles/nginx-cheat-sheet/README.md) | Cheat sheet | Directives, blocs de configuration, reverse proxy, TLS, load balancing, snippets copiables et commandes utiles |
+| [Mistral 5 Nano et Flash — benchmarks, coûts et self-hosting](articles/mistral/README.md) | Guide | Comparaison des modèles open-weight Mistral 5 (Nano 95B, Flash 422B) vs Mistral Large 4 : benchmarks, coûts API, self-hosting, licence |
 
 ## Structure du dépôt
 
