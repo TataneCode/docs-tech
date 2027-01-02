@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "articles/**"
+      - "scripts/build-site.sh"
       - ".github/workflows/epub-articles.yml"
 
 permissions:
@@ -28,35 +29,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pandoc
 
-      - name: Concatène tous les articles et génère l'EPUB
-        run: |
-          set -euo pipefail
-          src="articles-epub.md"
-          : > "$src"
-          for dir in articles/*/; do
-            [ -d "$dir" ] || continue
-            if [ -f "${dir}README.md" ]; then
-              cat "${dir}README.md" >> "$src"
-              printf '\n\n---\n\n' >> "$src"
-            fi
-            while IFS= read -r file; do
-              cat "$file" >> "$src"
-              printf '\n\n---\n\n' >> "$src"
-            done < <(find "$dir" -type f -name '*.md' ! -path "${dir}README.md" -print | sort)
-          done
-          pandoc "$src" \
-            --from markdown \
-            --to epub \
-            --output articles.epub \
-            --metadata title="Docs tech — tous les articles" \
-            --metadata lang=fr \
-            --toc \
-            --epub-chapter-level=1
-          ls -lh articles.epub
+      - name: Génère le site et l'EPUB
+        run: bash scripts/build-site.sh
 
       - name: Publie l'EPUB en artefact
         uses: actions/upload-artifact@v4
         with:
           name: articles-epub
-          path: articles.epub
+          path: site/articles.epub
           retention-days: 90

@@ -8,18 +8,22 @@ Exemples de sujets couverts : installation de GLM Studio, cheat sheet DIMM (mém
 
 ## Propriétaire et langue
 
-- Propriétaire : TataneCode (dépôt privé, usage personnel).
+- Propriétaire : TataneCode. Dépôt **public** : les articles de `articles/` sont publiés sur GitHub Pages (https://TataneCode.github.io/docs-tech/) ; `llm-cli/` et `skills/` ne sont pas publiés.
 - **Langue de rédaction : français**, y compris les titres, les commentaires de code et les messages de commit.
 - Ton : direct et factuel, sans remplissage. S'adresse à un lecteur technique (le propriétaire lui-même ou un développeur).
 
 ## Structure du dépôt
 
 ```
-README.md                     # Accueil + sommaire central (tableau)
+README.md                     # Accueil + sommaire central (tableau), aussi page d'accueil du site
 AGENTS.md                     # Ce contexte projet
-articles.md                   # Tous les articles de `articles/` concaténés en un seul fichier (export liseuse)
+articles.md                   # Généré par scripts/build-site.sh (non versionné)
 _templates/article-template.md
 articles/<sujet>/README.md    # Un dossier par article
+scripts/build-site.sh         # Génère site/ (HTML + EPUB + articles.md) avec pandoc
+site/                         # Généré par scripts/build-site.sh (non versionné, publié sur GitHub Pages)
+.github/workflows/pages.yml   # Build + déploiement du site à chaque push sur main
+.github/workflows/epub-articles.yml # EPUB en artefact de workflow
 skills/<skill>/SKILL.md        # Skills du projet (voir ci-dessous)
 llm-cli/                      # Boîte à outils CLI LLM (voir ci-dessous)
 ├── 01-synthese-sources.md    # Synthèse des 6 dépôts étudiés (superpowers, karpathy-skills, i-have-adhd, claude-octopus, OpenMAIC, vibe-wise)
@@ -37,6 +41,8 @@ Règles de structure :
 - Un article = un dossier `articles/<nom-du-sujet>/` avec un `README.md`.
 - Tout nouvel article **doit** être ajouté au sommaire du `README.md` racine (tableau : article, catégorie, description).
 - Le nom de dossier est en minuscules, mots séparés par des tirets (kebab-case).
+- `articles.md` et `site/` sont générés par `scripts/build-site.sh` : ne jamais les versionner (voir `.gitignore`).
+- Seuls `articles/` et le `README.md` racine sont publiés sur le site ; `llm-cli/` et `skills/` restent internes.
 
 ## Catégories
 
@@ -85,4 +91,5 @@ Collection personnelle de skills, personas et commandes prêts à installer sur 
 
 - Ne pas modifier la structure sans mettre à jour ce fichier ni le `README.md`.
 - Ne pas commiter de secrets (clés API, tokens, `.env`).
+- Ne pas commiter `articles.md` ni `site/` (fichiers générés par `scripts/build-site.sh`).
 - Ne pas rédiger d'article sans validation du plan par le propriétaire.

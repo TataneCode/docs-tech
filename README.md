@@ -24,12 +24,18 @@ Documentation centralisée de sujets techniques divers : guides d'installation, 
 
 ```
 docs-tech/
-├── README.md            # Ce fichier : accueil et sommaire
+├── README.md            # Ce fichier : accueil et sommaire (aussi page d'accueil du site)
 ├── AGENTS.md            # Contexte projet
-├── articles.md          # Tous les articles de `articles/` concaténés en un seul fichier (liseuse)
+├── articles.md          # Généré par scripts/build-site.sh (non versionné)
 ├── _templates/          # Templates à copier pour un nouvel article
 ├── articles/            # Un dossier par sujet
 │   └── <sujet>/README.md
+├── scripts/
+│   └── build-site.sh    # Génère site/ (pages HTML + EPUB + articles.md) avec pandoc
+├── site/                # Généré par scripts/build-site.sh (non versionné, publié sur GitHub Pages)
+├── .github/workflows/
+│   ├── pages.yml        # Génère et déploie le site sur GitHub Pages à chaque push sur main
+│   └── epub-articles.yml # Régénère l'EPUB en artefact de workflow
 ├── skills/              # Skills du projet (planifier-doc, rediger-doc)
 └── llm-cli/             # Skills, agents et commandes pour Gemini CLI et Vibe
     ├── 01-synthese-sources.md
@@ -40,6 +46,17 @@ docs-tech/
     ├── prompts/         # Prompts système des personas (Markdown)
     └── gemini/commands/ # 8 commandes slash Gemini CLI (TOML)
 ```
+
+## Publication (GitHub Pages)
+
+Le site est publié sur **https://TataneCode.github.io/docs-tech/** à chaque push sur `main` :
+
+- `.github/workflows/pages.yml` exécute `scripts/build-site.sh` (pandoc) puis déploie `site/` via GitHub Pages (source : GitHub Actions).
+- Le site contient une page HTML par fichier Markdown de `articles/`, cet index, l'EPUB et `articles.md` en téléchargement.
+- Les liens relatifs entre articles sont réécrits en `.html` au build ; les URL externes sont inchangées.
+- Seuls `articles/` sont publiés : `llm-cli/` et `skills/` restent sur le dépôt (le lien du sommaire vers `llm-cli/` pointe vers GitHub).
+- `.github/workflows/epub-articles.yml` régénère aussi l'EPUB en artefact de workflow (rétention 90 jours).
+- En local : `bash scripts/build-site.sh` régénère `site/` et `articles.md` (tous deux non versionnés).
 
 ## Catégories
 
