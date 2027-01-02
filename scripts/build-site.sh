@@ -170,7 +170,7 @@ cp "$TMP/theme-widget.html" "$TMP/before-index.html"
 pandoc "$TMP/index.md" \
   --from markdown --to html5 --standalone \
   --metadata lang=fr \
-  --metadata title="Docs tech" \
+  --metadata pagetitle="Docs tech" \
   --css=style.css \
   --include-in-header="$TMP/head-theme.html" \
   --include-before-body="$TMP/before-index.html" \
@@ -187,7 +187,7 @@ for dir in articles/*/; do
     pandoc "$TMP/page.md" \
       --from markdown --to html5 --standalone \
       --metadata lang=fr \
-      --metadata title="$title" \
+      --metadata pagetitle="$title" \
       --css=../../style.css \
       --include-in-header="$TMP/head-theme.html" \
       --include-before-body="$TMP/before-article.html" \
