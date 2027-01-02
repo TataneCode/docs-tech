@@ -32,24 +32,133 @@ title_of() {
 }
 
 cat > "$SITE_DIR/style.css" <<'EOF'
-body { max-width: 52rem; margin: 0 auto; padding: 2rem 1rem; font-family: "DejaVu Serif", Georgia, serif; font-size: 11pt; line-height: 1.6; color: #1a1a1a; }
-h1, h2, h3, h4 { font-family: "DejaVu Sans", sans-serif; line-height: 1.25; }
-h1 { font-size: 1.6rem; }
-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9em; background: #f4f4f4; padding: 1px 4px; }
-pre { background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; }
+* { border-radius: 0; }
+:root {
+  --bg: #fdfdfd;
+  --fg: #1a1a1a;
+  --border: #1a1a1a;
+  --border-soft: #b8b8b8;
+  --accent: #E5482D;
+  --link: #1a5fb4;
+  --code-bg: #f4f4f4;
+  --header-bg: #efefef;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141414;
+    --fg: #e8e8e8;
+    --border: #e8e8e8;
+    --border-soft: #555555;
+    --accent: #ff7a59;
+    --link: #8ab4f8;
+    --code-bg: #222222;
+    --header-bg: #262626;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141414;
+  --fg: #e8e8e8;
+  --border: #e8e8e8;
+  --border-soft: #555555;
+  --accent: #ff7a59;
+  --link: #8ab4f8;
+  --code-bg: #222222;
+  --header-bg: #262626;
+}
+body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 11pt;
+  line-height: 1.6;
+}
+h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; }
+h1 { font-size: 1.6rem; border-bottom: 3px solid var(--border); padding-bottom: .3em; }
+h2 { font-size: 1.25rem; border-left: 6px solid var(--accent); padding-left: .5em; }
+h3 { font-size: 1.05rem; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--code-bg); padding: 1px 4px; }
+pre { background: var(--code-bg); border: 2px solid var(--border); padding: 10px; overflow-x: auto; }
 pre code { background: none; padding: 0; }
-table { border-collapse: collapse; margin: 1em 0; }
-th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
-th { background: #f0f0f0; }
-blockquote { border-left: 3px solid #bbb; margin-left: 0; padding-left: 14px; color: #555; }
-a { color: #1a5fb4; text-decoration: none; }
-a:hover { text-decoration: underline; }
-nav.nav { margin-bottom: 1.5rem; font-family: "DejaVu Sans", sans-serif; font-size: 0.9rem; }
+table { border-collapse: collapse; margin: 1em 0; border: 2px solid var(--border); }
+th, td { border: 1px solid var(--border-soft); padding: 4px 10px; text-align: left; }
+th { background: var(--header-bg); font-family: var(--font-mono); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; }
+blockquote { border-left: 4px solid var(--border); margin-left: 0; padding-left: 14px; }
+nav.nav { margin-bottom: 1.5rem; font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+nav.nav a { border: 2px solid var(--border); padding: .3em .6em; }
+nav.nav a:hover { border-color: var(--accent); text-decoration: none; }
+img { max-width: 100%; height: auto; }
+#theme-toggle {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1;
+  padding: .5rem .6rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+#theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 640px) {
+  body { padding: 1rem .75rem; font-size: 10.5pt; }
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.15rem; }
+  table { display: block; overflow-x: auto; }
+  pre { font-size: 8.5pt; padding: 8px; }
+  #theme-toggle { bottom: .75rem; right: .75rem; }
+}
+
+@media (max-width: 400px) {
+  body { padding: .75rem .5rem; }
+  h1 { font-size: 1.2rem; }
+}
 EOF
 
-cat > "$TMP/nav-articles.html" <<'EOF'
-<nav class="nav"><a href="../../index.html">← Sommaire</a></nav>
+cat > "$TMP/head-theme.html" <<'EOF'
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
 EOF
+
+cat > "$TMP/theme-widget.html" <<'EOF'
+<button id="theme-toggle" type="button" aria-label="Basculer entre thème clair et sombre" title="Thème clair / sombre">◐</button>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var attr = document.documentElement.getAttribute('data-theme');
+    var effective = attr || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = effective === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+EOF
+
+{ printf '<nav class="nav"><a href="../../index.html">← Sommaire</a></nav>\n'; cat "$TMP/theme-widget.html"; } > "$TMP/before-article.html"
+cp "$TMP/theme-widget.html" "$TMP/before-index.html"
 
 # Page d'accueil : README.md racine, avec le lien llm-cli redirigé vers le dépôt
 # (llm-cli/ n'est pas publié) et un bloc de téléchargements en fin de page.
@@ -63,6 +172,8 @@ pandoc "$TMP/index.md" \
   --metadata lang=fr \
   --metadata title="Docs tech" \
   --css=style.css \
+  --include-in-header="$TMP/head-theme.html" \
+  --include-before-body="$TMP/before-index.html" \
   -o "$SITE_DIR/index.html"
 
 # Une page HTML par fichier Markdown, en miroir de articles/<sujet>/.
@@ -78,7 +189,8 @@ for dir in articles/*/; do
       --metadata lang=fr \
       --metadata title="$title" \
       --css=../../style.css \
-      --include-in-header="$TMP/nav-articles.html" \
+      --include-in-header="$TMP/head-theme.html" \
+      --include-before-body="$TMP/before-article.html" \
       -o "$SITE_DIR/articles/$sujet/$base.html"
   done
 done
